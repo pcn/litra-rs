@@ -473,6 +473,7 @@ impl DeviceHandle {
         let mut response_buffer = [0x00; 20];
         let response = self.hid_device.read(&mut response_buffer[..])?;
 
+        println!("Response buffer: {:02x?}", &response_buffer[..response]);
         Ok(response_buffer[..response][4] == 1)
     }
 
